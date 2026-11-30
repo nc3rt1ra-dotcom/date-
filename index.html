@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zaproszenie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #e9ecee;
+      --veil: rgba(244, 245, 247, 0.36);
+      --card: rgba(252, 252, 253, 0.78);
+      --accent: #2c3138;
+      --accent-soft: rgba(255, 255, 255, 0.85);
+      --border: rgba(44, 49, 56, 0.22);
+      --muted: rgba(244, 246, 248, 0.72);
+      --text: #1b1f24;
+      --sub: #4f5761;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(var(--veil), var(--veil)),
+        url("IMG_2445.jpeg") center / cover no-repeat fixed;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      padding: 16px;
+    }
+
+    .phone {
+      width: 100%;
+      max-width: 390px;
+      min-height: 690px;
+      background: transparent;
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      border-radius: 36px;
+      padding: 20px 18px 24px;
+      box-shadow: 0 22px 50px rgba(24, 30, 38, 0.14);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .notch {
+      width: 84px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 999px;
+      margin: 0 auto 14px;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .progress-wrap.visible { opacity: 1; }
+
+    .bar {
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.35s ease;
+    }
+
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+    .screen.active { display: flex; }
+
+    .envelope-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.25s ease;
+    }
+    .envelope-btn:hover { transform: scale(1.03); }
+
+    .envelope {
+      width: 245px;
+      height: 155px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.88), rgba(226,232,238,0.82));
+      border: 1px solid rgba(44, 49, 56, 0.24);
+      border-radius: 14px;
+      position: relative;
+      box-shadow: 0 14px 28px rgba(30, 36, 44, 0.14);
+      overflow: hidden;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    .envelope::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.68) 50%, transparent 50%),
+        linear-gradient(225deg, rgba(255,255,255,0.68) 50%, transparent 50%);
+    }
+    .seal {
+      position: absolute;
+      left: 50%;
+      top: 55%;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(44, 49, 56, 0.25);
+      display: grid;
+      place-items: center;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 18px;
+      color: var(--accent);
+    }
+
+    .card {
+      width: 100%;
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 24px;
+      padding: 18px 16px;
+      box-shadow: 0 12px 28px rgba(30, 36, 44, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 13px;
+      overflow: hidden;
+    }
+
+    .photo {
+      width: 175px;
+      height: 175px;
+      object-fit: cover;
+      border-radius: 18px;
+      background: #eef1f4;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+      color: var(--text);
+    }
+
+    .sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--sub);
+      line-height: 1.4;
+    }
+
+    .script-note {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 18px;
+      color: var(--text);
+      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 20px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--accent);
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:active { transform: scale(0.99); }
+
+    .btn-secondary {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--muted);
+      cursor: pointer;
+    }
+
+    .grid-options {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .option-card {
+      border: 1.5px solid var(--border);
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 16px;
+      padding: 12px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+    .option-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .input-row {
+      width: 100%;
+      min-width: 0;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .input-row label {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--sub);
+      padding-left: 4px;
+    }
+    .input-row input {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      text-align: center;
+      -webkit-appearance: none;
+      appearance: none;
+      outline: none;
+    }
+    .input-row input:focus {
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .f-heart {
+      position: absolute;
+      bottom: -30px;
+      font-size: 20px;
+      animation: floatUp 2.8s linear forwards;
+    }
+    @keyframes floatUp {
+      to {
+        transform: translateY(-110vh) rotate(22deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-hearts" id="hearts"></div>
+
+  <main class="phone">
+    <div class="notch"></div>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+      <div class="script-note">✦</div>
+    </div>
+
+    <!-- 0: Конверт -->
+    <section class="screen active" id="s0">
+      <button class="envelope-btn" onclick="openInvite()" aria-label="Otwórz kopertę">
+        <div class="envelope">
+          <div class="seal">s</div>
+        </div>
+      </button>
+      <p class="script-note">(naciśnij kopertę)</p>
+    </section>
+
+    <!-- 1: Главный вопрос -->
+    <section class="screen" id="s1">
+      <div class="card">
+        <img class="photo" src="IMG_2402.jpeg" alt="Koty" />
+        <h2>pójdziesz ze mną na randkę?</h2>
+        <button class="btn-primary" onclick="answerYes()">tak</button>
+        <button class="btn-secondary" id="noBtn" onclick="handleNo()">nie</button>
+        <div id="kissBox" style="display:none; font-size:26px;">🤍</div>
+      </div>
+    </section>
+
+    <!-- 2: Экран после "tak" -->
+    <section class="screen" id="s2">
+      <div class="card">
+        <img class="photo" src="IMG_2403.jpeg" alt="Zima" />
+        <h2>czekaj, naprawdę kliknąłeś tak?</h2>
+        <p class="sub">nastawiałam się że klikniesz 'nie', ahah</p>
+        <button class="btn-primary" onclick="goToDate()">jak mogłem ci odmówić</button>
+      </div>
+    </section>
+
+    <!-- 3: Дата и время -->
+    <section class="screen" id="s3">
+      <div class="card">
+        <img class="photo" src="IMG_2404.jpeg" alt="Pingwiny" />
+        <h2>a kiedy masz wolna chwile?</h2>
+        <div class="input-row">
+          <label for="dateInput">Дата</label>
+          <input type="date" id="dateInput" value="2026-06-15" />
+        </div>
+        <div class="input-row">
+          <label for="timeInput">Время</label>
+          <input type="time" id="timeInput" value="19:30" />
+        </div>
+        <button class="btn-primary" onclick="saveDateTime()">dalej</button>
+      </div>
+    </section>
+
+    <!-- 4: Куда пойдём -->
+    <section class="screen" id="s4">
+      <div class="card">
+        <h2>a gdzie pójdziemy?</h2>
+        <div class="grid-options" id="placeOptions">
+          <button type="button" class="option-card" onclick="pickPlace(this, 'Na wystawę Beksińskiego')"><span>Na wystawę Beksińskiego</span></button>
+          <button type="button" class="option-card" onclick="pickPlace(this, 'Do zamku')"><span>Do zamku</span></button>
+          <button type="button" class="option-card" onclick="pickPlace(this, 'Obejrzymy film pod kocem')"><span>Obejrzymy film pod kocem</span></button>
+          <button type="button" class="option-card" onclick="pickPlace(this, 'Na jarmark w Görlitz')"><span>Na jarmark w Görlitz</span></button>
+          <button type="button" class="option-card" onclick="pickPlace(this, 'Na lodowisko')"><span>Na lodowisko</span></button>
+          <button type="button" class="option-card" onclick="pickPlace(this, 'Swój wariant')"><span>Swój wariant</span></button>
+        </div>
+        <div class="input-row" id="customPlaceWrap" style="display:none;">
+          <label for="customPlace">Twój wariant</label>
+          <input type="text" id="customPlace" placeholder="Wpisz swoje miejsce..." />
+        </div>
+        <button class="btn-primary" onclick="savePlace()">Dalej</button>
+      </div>
+    </section>
+
+    <!-- 5: Чем согреемся -->
+    <section class="screen" id="s5">
+      <div class="card">
+        <h2>czym się rozgrzejemy?</h2>
+        <div class="grid-options" id="drinkOptions">
+          <button type="button" class="option-card" onclick="pickDrink(this, 'Kawą')"><span>Kawą</span></button>
+          <button type="button" class="option-card" onclick="pickDrink(this, 'Herbatą')"><span>Herbatą</span></button>
+          <button type="button" class="option-card" onclick="pickDrink(this, 'Grzanym winem')"><span>Grzanym winem</span></button>
+          <button type="button" class="option-card" onclick="pickDrink(this, 'Gorącą czekoladą')"><span>Gorącą czekoladą</span></button>
+          <button type="button" class="option-card" onclick="pickDrink(this, 'Czymś innym')"><span>Czymś innym</span></button>
+        </div>
+        <button class="btn-primary" onclick="finishInvite()">Wyślij</button>
+      </div>
+    </section>
+
+    <!-- 6: Финал -->
+    <section class="screen" id="s6">
+      <div class="card">
+        <div class="script-note" style="font-size: 24px;">✦</div>
+        <h2>cieszę się, że nie odmówiłeś</h2>
+        <p class="sub" id="statusText"></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const BOT_TOKEN = "9260441275:AAGcnOLl7fZgMy74he8aNJ3enVCMNfGPErQ";
+    const CHAT_ID = "1156392415";
+
+    const state = {
+      mainAnswer: "",
+      noClicks: 0,
+      date: "",
+      time: "",
+      place: "",
+      drink: ""
+    };
+
+    function showScreen(index, progressPercent = null) {
+      document.querySelectorAll(".screen").forEach((el, i) => {
+        el.classList.toggle("active", i === index);
+      });
+      const wrap = document.getElementById("progressWrap");
+      if (index > 0) wrap.classList.add("visible");
+      else wrap.classList.remove("visible");
+      if (progressPercent !== null) {
+        document.getElementById("barFill").style.width = progressPercent + "%";
+      }
+    }
+
+    function openInvite() {
+      showScreen(1, 15);
+    }
+
+    function handleNo() {
+      state.noClicks += 1;
+      const btn = document.getElementById("noBtn");
+      btn.textContent = state.noClicks === 1 ? "na pewno nie?" : "pomyśl jeszcze";
+    }
+
+    function answerYes() {
+      state.mainAnswer = "tak";
+      document.getElementById("kissBox").style.display = "block";
+      setTimeout(() => showScreen(2, 32), 450);
+    }
+
+    function goToDate() {
+      showScreen(3, 52);
+    }
+
+    function saveDateTime() {
+      state.date = document.getElementById("dateInput").value;
+      state.time = document.getElementById("timeInput").value;
+      showScreen(4, 72);
+    }
+
+    function pickPlace(el, value) {
+      document.querySelectorAll("#placeOptions .option-card").forEach(c => c.classList.remove("selected"));
+      el.classList.add("selected");
+      state.place = value;
+      document.getElementById("customPlaceWrap").style.display = value === "Swój wariant" ? "flex" : "none";
+    }
+
+    function savePlace() {
+      if (state.place === "Swój wariant") {
+        const customVal = document.getElementById("customPlace").value.trim();
+        state.place = customVal ? `Swój wariant: ${customVal}` : "Swój wariant";
+      }
+      if (!state.place) state.place = "Nie wybrano";
+      showScreen(5, 90);
+    }
+
+    function pickDrink(el, value) {
+      document.querySelectorAll("#drinkOptions .option-card").forEach(c => c.classList.remove("selected"));
+      el.classList.add("selected");
+      state.drink = value;
+    }
+
+    function spawnHearts() {
+      const container = document.getElementById("hearts");
+      const icons = ["🤍", "✦", "🩶"];
+      for (let i = 0; i < 20; i++) {
+        const span = document.createElement("span");
+        span.className = "f-heart";
+        span.textContent = icons[i % icons.length];
+        span.style.left = Math.random() * 100 + "vw";
+        span.style.animationDelay = (Math.random() * 0.9) + "s";
+        container.appendChild(span);
+      }
+    }
+
+    async function finishInvite() {
+      if (!state.drink) state.drink = "Nie wybrano";
+      showScreen(6, 100);
+      spawnHearts();
+
+      const message = [
+        "💌 Nowa odpowiedź na zaproszenie (dla @nc3rt1):",
+        `• Odpowiedź: ${state.mainAnswer || "—"} (kliknięć «nie»: ${state.noClicks})`,
+        `• Data i godzina: ${state.date || "—"} ${state.time || "—"}`,
+        `• Miejsce: ${state.place}`,
+        `• Napój: ${state.drink}`
+      ].join("\n");
+
+      const statusEl = document.getElementById("statusText");
+      statusEl.textContent = "Wysyłanie...";
+
+      if (!BOT_TOKEN.includes(":") || !CHAT_ID) {
+        statusEl.textContent = "Brak tokena lub CHAT_ID";
+        return;
+      }
+
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: CHAT_ID,
+            text: message
+          })
+        });
+        if (res.ok) {
+          statusEl.textContent = "Odpowiedzi wysłane do Telegrama ✅";
+        } else {
+          statusEl.textContent = `Błąd Telegrama (${res.status})`;
+        }
+      } catch (e) {
+        statusEl.textContent = "Błąd połączenia / blokada sieci";
+      }
+    }
+  </script>
+</body>
+</html>
